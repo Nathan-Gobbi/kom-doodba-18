@@ -1,17 +1,32 @@
-[![Doodba deployment](https://img.shields.io/badge/deployment-doodba-informational)](https://github.com/Tecnativa/doodba)
-[![Last template update](https://img.shields.io/badge/last%20template%20update-v9.4.1-informational)](https://github.com/Tecnativa/doodba-copier-template/tree/v9.4.1)
-[![Odoo](https://img.shields.io/badge/odoo-v18.0-a3478a)](https://github.com/odoo/odoo/tree/18.0)
-[![AGPL-3.0-or-later license](https://img.shields.io/badge/license-AGPL--3.0--or--later-success})](LICENSE)
-[![pre-commit](https://img.shields.io/badge/pre--commit-enabled-brightgreen?logo=pre-commit&logoColor=white)](https://pre-commit.com/)
+# Kom Doodba 18
 
-# kom-project-odoo - a Doodba deployment
+Configuração de ambiente Odoo 18 para o projeto Kom, com Docker Compose e Doodba.
+O projeto reúne serviços Docker, dependências do Odoo e tarefas para operar o
+ambiente de desenvolvimento.
 
-This project is a Doodba scaffolding. Check upstream docs on the matter:
+## Desenvolvimento local
 
-- [General Doodba docs](https://github.com/Tecnativa/doodba).
-- [Doodba copier template docs](https://github.com/Tecnativa/doodba-copier-template)
-- [Doodba QA docs](https://github.com/Tecnativa/doodba-qa)
+Instale Docker com Compose e Python com Invoke. Confira em
+[repos.yaml](odoo/custom/src/repos.yaml) os repositórios necessários e eventuais
+permissões de acesso.
 
-# Credits
+```bash
+invoke develop
+invoke img-pull
+invoke git-aggregate
+invoke img-build
+invoke start
+```
 
-This project is maintained by: Kom
+A instância de desenvolvimento usa por padrão `http://localhost:18069`.
+Consulte `invoke --list` para ver as tarefas para preparar o banco e acompanhar
+os serviços. O arquivo [setup-devel.yaml](setup-devel.yaml) documenta também a
+agregação via Docker Compose.
+
+## Configuração
+
+- [devel.yaml](devel.yaml) define serviços, portas e volumes locais.
+- [addons.yaml](odoo/custom/src/addons.yaml) seleciona os addons agregados.
+- [tasks.py](tasks.py) define as tarefas Invoke.
+
+Projeto mantido por Kom. [Licença](LICENSE) · [Documentação do Doodba](https://github.com/Tecnativa/doodba)
